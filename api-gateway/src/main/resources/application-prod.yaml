@@ -1,0 +1,18 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+
+# Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info  # Expose only health and info endpoints
+
+  endpoint:
+    health:
+      show-details: when_authorized

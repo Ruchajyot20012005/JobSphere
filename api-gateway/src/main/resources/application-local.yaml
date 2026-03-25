@@ -1,0 +1,66 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # Route for Authentication Service
+                    - id: auth-service
+                      uri: lb://AUTH-SERVICE  # Auth service base URL
+                      predicates:
+                        - Path=/auth/**  # Forward all /auth requests
+
+                    # Route for Profile Service
+                    - id: profile-service
+                      uri: lb://PROFILES-SERVICE  # Profile service base URL
+                      predicates:
+                        - Path=/profiles/**  # Forward all /profiles requests
+
+                    - id: profile-service
+                      uri: lb://JOBS-SERVICE
+                      predicates:
+                        - Path=/jobs/**
+
+                    - id: notification-service
+                      uri: lb://NOTIFICATION-SERVICE
+                      predicates:
+                        - Path=/notification/**
+
+                    - id: payment-service
+                      uri: lb://PAYMENT-SERVICE
+                      predicates:
+                        - Path=/payment/**
+
+                    - id: ai-service
+                      uri: lb://AI-SERVICE
+                      predicates:
+                        - Path=/ai/**
+          discovery:
+            locator:
+              enabled: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Endpoint where I get the public keys to verify JWT tokens
+          # /auth/.well-known/jwks.json - This is a standard OAuth2 endpoint
+          jwk-set-uri: http://AUTH-SERVICE/auth/.well-known/jwks.json
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+# Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"  # Expose all endpoints in dev environment
+
+  endpoint:
+    health:
+      show-details: always

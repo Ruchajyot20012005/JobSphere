@@ -1,0 +1,20 @@
+Spring:
+  datasource:
+    url: ${DB_URL}
+    password: ${DB_PASSWORD}
+    username: ${DB_USERNAME}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    Show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  client:
+    service-url:
+      default: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+
+

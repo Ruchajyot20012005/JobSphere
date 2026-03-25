@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: profiles-service
+
+  profiles:
+    active: local
+
+server:
+  port: 8083
